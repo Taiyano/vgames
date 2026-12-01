@@ -1,0 +1,44 @@
+body {
+	background-color: #000000;
+	background-image: url("bg.png");
+	display: grid;
+	height: 100vh;
+	grid-template-rows: 2fr 15fr 1fr;
+	grid-template-columns: 1fr 10fr 1fr;
+	grid-template-areas: 
+		"header header header"
+		"nav main ad"
+		"footer footer footer"
+	;
+	gap: 10px
+}
+
+#header {
+	grid-area: header;
+	background-color: rgba(50, 50, 50, 0.5);
+	border-radius: 15px;
+}
+
+#nav {
+	grid-area: nav;
+	background-color: rgba(50, 50, 50, 0.5);
+	border-radius: 15px;
+}
+
+#main {
+	grid-area: main;
+	background-color: rgba(50, 50, 50, 0.5);
+	border-radius: 15px;
+}
+
+#ad {
+	grid-area: ad;
+	background-color: rgba(50, 50, 50, 0.5);
+	border-radius: 15px;
+}
+
+#footer {
+	grid-area: footer;
+	background-color: rgba(50, 50, 50, 0.5);
+	border-radius: 15px;
+}
