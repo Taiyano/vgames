@@ -1,0 +1,74 @@
+@font-face {
+	font-family: 'oswald';
+	src: url('fonts/oswald.ttf');
+}
+
+body {
+	background-color: #000000;
+	background-image: url("bg.png");
+	display: grid;
+	height: 98vh;
+	width: 98;
+	font-family: oswald;
+	color: #eeeeee;
+
+	@media (min-aspect-ratio: 1/1) {
+		grid-template-rows: 2fr 15fr 1fr;
+		grid-template-columns: 3fr 10fr 2fr;
+		grid-template-areas:
+			"header header header"
+			"nav main ad"
+			"footer footer footer"
+		;
+		gap: 10px
+	}
+
+	@media (max-aspect-ratio: 1/1) {
+		grid-template-rows: 2fr 2fr 10fr 4fr 2fr;
+		grid-template-columns: 1fr;
+		grid-template-areas:
+		"header"
+		"nav"
+		"main"
+		"ad"
+		"footer"
+		;
+		gap: 10px
+	}
+}
+
+#header {
+	grid-area: header;
+	background-color: rgba(50, 50, 50, 0.5);
+	border-radius: 15px;
+}
+
+#nav {
+	grid-area: nav;
+	background-color: rgba(50, 50, 50, 0.5);
+	border-radius: 15px;
+}
+
+#main {
+	grid-area: main;
+	background-color: rgba(50, 50, 50, 0.5);
+	border-radius: 15px;
+	overflow-y: auto;
+	padding: 20px
+}
+
+#ad {
+	grid-area: ad;
+	background-color: rgba(50, 50, 50, 0.5);
+	border-radius: 15px;
+}
+
+#footer {
+	grid-area: footer;
+	background-color: rgba(50, 50, 50, 0.5);
+	border-radius: 15px;
+}
+
+iframe {
+	border-radius: 15px;
+}
