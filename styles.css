@@ -1,9 +1,16 @@
+@font-face {
+	font-family: 'oswald';
+	src: url('fonts/oswald.ttf');
+}
+
 body {
 	background-color: #000000;
 	background-image: url("bg.png");
 	display: grid;
 	height: 98vh;
-	width: 98vw;
+	width: 98;
+	font-family: oswald;
+	color: #eeeeee;
 
 	@media (min-aspect-ratio: 1/1) {
 		grid-template-rows: 2fr 15fr 1fr;
