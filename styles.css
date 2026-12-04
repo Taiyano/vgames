@@ -8,7 +8,7 @@ body {
 	background-image: url("bg.png");
 	display: grid;
 	height: 98vh;
-	width: 98;
+	width: 98vw;
 	font-family: oswald;
 	color: #eeeeee;
 
@@ -41,7 +41,35 @@ body {
 	grid-area: header;
 	background-color: rgba(50, 50, 50, 0.5);
 	border-radius: 15px;
+	display: grid;
+	grid-template-rows: 1fr;
+	grid-template-columns: 3fr 1fr;
+	grid-template-areas: "logo account";
+	min-height: 0;
 }
+
+#logo {
+	grid-area: logo;
+	min-height: 0;
+	object-fit: contain;
+}
+
+#logo a {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	object-fit: contain;
+}
+
+#logo img {
+	width: auto;
+	height: 10%;
+	object-fit: contain;
+}
+
+#account { grid-area: account; }
 
 #nav {
 	grid-area: nav;
@@ -72,3 +100,4 @@ body {
 iframe {
 	border-radius: 15px;
 }
+
