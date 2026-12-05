@@ -33,12 +33,13 @@ body {
 			"nav main ad"
 			"footer footer footer"
 		;
+		font-size: 25px; /* Halbe Größe der Schriftart für Handys */
 		gap: 10px
 	}
 
 	@media (max-aspect-ratio: 1/1) /* Bei Fenstern mit einem Seitenverhältnis von maximal 1:1 (z.B. Handys im Hochformat */ {
 		/* Grid-Definition */
-		grid-template-rows: 150px /* 2fr */ 2fr 10fr 4fr 2fr;
+		grid-template-rows: 150px /* 2fr */ 2fr 10fr 3fr 2fr;
 		grid-template-columns: 1fr;
 		grid-template-areas:
 		"header"
@@ -47,6 +48,7 @@ body {
 		"ad"
 		"footer"
 		;
+		font-size: 50px; /* Doppelte Größe der Schriftart für Computer */
 		gap: 10px
 	}
 }

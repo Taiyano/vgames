@@ -1,0 +1,11 @@
+# ROBOTS-Datei von vgames. Copyright (C) 2026 Thilo Gralla, Samson Balint und Haiyan Sturm
+# Diese Datei unterliegt der GNU LGPL-3.0 (Siehe /LICENSE)
+
+# In dieser Datei werden Bot-Regeln festgelegt
+
+User-agent: *
+Allow: /
+Allow: /popular
+Disallow: /src
+Disallow: /fonts
+Disallow: /styles.css
