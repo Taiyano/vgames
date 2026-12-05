@@ -100,10 +100,16 @@ body {
 	min-height: 0; /* Minimale Standardgröße überschreiben, damit das Bild nicht zu groß ist */
 }
 
-#account { 
+#account {
 	grid-area: account; /* Grid-Area definieren */
 	min-height: 0; /* Überschreiben der Standardgröße, damit das Iframe nicht zu groß ist */
 	/* min-width: 0; */
+	/* width: 100%; /* Den ganzen Grid-Bereich verwenden */ */
+	/* height: 145px; /* Größe festlegen, bei 150px ist es trotz der Parent-Größe zu groß */ */ 
+	/* text-align: right; */
+}
+
+#account iframe {
 	width: 100%; /* Den ganzen Grid-Bereich verwenden */
 	height: 145px; /* Größe festlegen, bei 150px ist es trotz der Parent-Größe zu groß */
 	/* text-align: right; */
