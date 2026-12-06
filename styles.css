@@ -111,7 +111,7 @@ body {
 
 #account iframe {
 	width: 100%; /* Den ganzen Grid-Bereich verwenden */
-	height: 145px; /* Größe festlegen, bei 150px ist es trotz der Parent-Größe zu groß */
+	height: 150px; /* Größe festlegen */
 	/* text-align: right; */
 }
 
