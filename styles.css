@@ -24,7 +24,7 @@ body {
 	font-family: oswald; /* Schriftart auf die oben importierte Schriftart setzen */
 	color: #eeeeee; /* Schriftfarbe: Hellgrau */
 
-	@media (min-aspect-ratio: 1/1) /* Bei Fenstern mit einem Seitenverhältnis von mindestens 1:1 (z.B. Computer) */ {
+	@media (min-aspect-ratio: 100/100) /* Bei Fenstern mit einem Seitenverhältnis von mindestens 1:1 (z.B. Computer) */ {
 		/* Hier wird das Grid definiert */
 		grid-template-rows: 150px /* 2fr */ 15fr 1fr;
 		grid-template-columns: 3fr 10fr 2fr;
@@ -37,7 +37,7 @@ body {
 		gap: 10px
 	}
 
-	@media (max-aspect-ratio: 1/1) /* Bei Fenstern mit einem Seitenverhältnis von maximal 1:1 (z.B. Handys im Hochformat */ {
+	@media (max-aspect-ratio: 99/100) /* Bei Fenstern mit einem Seitenverhältnis von maximal 1:1 (z.B. Handys im Hochformat */ {
 		/* Grid-Definition */
 		grid-template-rows: 150px /* 2fr */ 2fr 10fr 3fr 2fr;
 		grid-template-columns: 1fr;
@@ -48,8 +48,8 @@ body {
 		"ad"
 		"footer"
 		;
-		font-size: 50px; /* Doppelte Größe der Schriftart für Computer */
-		gap: 10px
+		font-size: 50px;/* Doppelte Größe der Schriftart für Computer */
+		gap: 10px;
 	}
 }
 
@@ -60,13 +60,13 @@ body {
 	/* Grid-Definition innerhalb des Headers um Logo und Account nebeneinander darzustellen */
 	display: grid;
 
-	@media (min-aspect-ratio: 1/1) /* Wie oben für horizontale Bildschirme */ {
+	@media (min-aspect-ratio: 100/100) /* Wie oben für horizontale Bildschirme */ {
 		grid-template-rows: 1fr;
 		grid-template-columns: 3fr 1fr;
 		grid-template-areas: "logo account";
 	}
 
-	@media (max-aspect-ratio: 1/1) /* Vertikale Bildschirme */ {
+	@media (max-aspect-ratio: 99/100) /* Vertikale Bildschirme */ {
 		grid-template-rows: 1fr;
 		grid-template-columns: 1fr 1fr;
 		grid-template-areas: "logo account";
@@ -78,7 +78,6 @@ body {
 #logo {
 	grid-area: logo; /* Grid-Display-Bereich definieren */
 	min-height: 0; /* [bugfix] Überschreibe der minimalen Standardgröße damit das Logo nicht die ganze Seite einnimmt */
-	/* object-fit: contain; /* Nur ein Test, hat nicht geklappt. */ */
 }
 
 #logo a {
@@ -90,12 +89,15 @@ body {
 	justify-content: center; /* Den Link (a) in die Mitte des logo Containers packen */
 	align-items: center; /* Dann nochmal zentrieren, keine Ahnung warum es nicht mit einem mal reicht, anders klappt es nicht */
 	/* object-fit: contain; */
+	border: none;
 }
 
 #logo img {
 	/* Bildgröße definieren */
 	width: auto;
 	height: 45%;
+	min-width: 0; /* Überschreiben der minimalen Standardgröße damit das Logo nicht den ganzen Header einnimmt */
+	max-width: 100%; /* Festlegen der maximalen Größe von 100% (Im Parent) damit das Logo auf Firefox nicht das Inline-Frame überdeckt */
 	/* object-fit: contain; */
 	min-height: 0; /* Minimale Standardgröße überschreiben, damit das Bild nicht zu groß ist */
 }
@@ -103,9 +105,9 @@ body {
 #account {
 	grid-area: account; /* Grid-Area definieren */
 	min-height: 0; /* Überschreiben der Standardgröße, damit das Iframe nicht zu groß ist */
-	/* min-width: 0; */
-	/* width: 100%; /* Den ganzen Grid-Bereich verwenden */ */
-	/* height: 145px; /* Größe festlegen, bei 150px ist es trotz der Parent-Größe zu groß */ */ 
+	min-width: 0;
+	/* width: 100%; Den ganzen Grid-Bereich verwenden */
+	/* height: 145px; Größe festlegen, bei 150px ist es trotz der Parent-Größe zu groß */
 	/* text-align: right; */
 }
 
@@ -119,6 +121,30 @@ body {
 	grid-area: nav; /* Grid-Area definieren */
 	background-color: rgba(50, 50, 50, 0.5); /* Hintergrundfarbe in RGBA (RED GREEN BLUE ALPHA (ALPHA = DURCHSICHTIGKEIT)) definieren: dunkelgrau mit 50% Transparenz */
 	border-radius: 15px; /* Abgerundete Ecken */
+	text-align: center; /* Text zentrieren */
+	overflow-x: auto; /* Auf Handy scrollbar machen */
+}
+
+#nav a {
+	overflow-y: none;
+	font-size: 25px;
+	@media (min-aspect-ratio: 100/100) { display: block; }
+	@media (max-aspect-ratio: 99/100) { display: inline-block; }
+	border: 2px solid rgba(255, 200, 200, 0.5);
+	border-radius: 5px;
+	background-color: rgba(100, 50, 50, 0.3);
+	padding: 5px 5px;
+	margin: 5px 5px;
+}
+
+.onlyDesktop {
+	/* Alle Items mit dieser Klasse sind nur aktiv, wenn es im Querformat ist */
+	@media (min-aspect-ratio: 100/100) {
+		display: block;
+	}
+	@media (max-aspect-ratio: 99/100) {
+		display: none;
+	}
 }
 
 #main {
@@ -145,3 +171,10 @@ iframe {
 	border-radius: 15px; /* Abgerundete Ecken, sodass es nicht zu eckig aussieht in den Bereichen mit abgerundeten Ecken */
 }
 
+
+
+a:link { color: rgba(255, 150, 150, 1); }
+a:visited { color: rgba(255, 135, 135, 1); }
+a:hover { color: rgba(255, 150, 150, 0.5); }
+a:focus-visible { color: rgba(255, 150, 150, 0.5); }
+a:active { color: rgba(255, 200, 200, 0.5); }
