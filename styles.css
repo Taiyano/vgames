@@ -123,10 +123,10 @@ body {
 	border-radius: 15px; /* Abgerundete Ecken */
 	text-align: center; /* Text zentrieren */
 	overflow-x: auto; /* Auf Handy scrollbar machen */
+	overflow-y: clip;
 }
 
 #nav a {
-	overflow-y: none;
 	font-size: 25px;
 	@media (min-aspect-ratio: 100/100) { display: block; }
 	@media (max-aspect-ratio: 99/100) { display: inline-block; }
@@ -134,7 +134,8 @@ body {
 	border-radius: 5px;
 	background-color: rgba(100, 50, 50, 0.3);
 	padding: 5px 5px;
-	margin: 5px 5px;
+	margin: 5px 1px;
+	min-height: 0;
 }
 
 .onlyDesktop {
