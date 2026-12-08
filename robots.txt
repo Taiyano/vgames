@@ -9,3 +9,6 @@ Allow: /popular
 Disallow: /src
 Disallow: /fonts
 Disallow: /styles.css
+Disallow: /ad.html
+Disallow: /account.html
+Disallow: /ads
