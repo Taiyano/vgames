@@ -1,0 +1,188 @@
+/* 
+STYLES.CSS für Vgames. Copyright (C) 2026 Thilo Gralla, Samson Balint und Haiyan Sturm.
+Diese Datei unterliegt der GNU LGPL-3.0 (Siehe /LICENSE)
+
+Text-Editoren: ViM, nViM, KDE Advanced Text Editor, Notepad++
+Getestet mit: Chrome, Ungoogled Chromium, Firefox
+
+Erstellt ohne künstliche Intelligenz
+*/
+
+
+@font-face {
+	/* Schriftart importieren */
+	font-family: 'oswald';
+	src: url('fonts/oswald.ttf');
+}
+
+body {
+	background-color: #000000; /*Hintergrundfarbe falls das Bild nicht geladen wird (schwarz) */
+	background-image: url("bg.png"); /* Hintergrund-Bild ist "bg.png" */
+	display: grid; /* Grid-Layout definieren */
+	height: 98vh; /* Höhe etwas kleiner als das Browserfenster (vh = viewport unit horizontal) */
+	width: 98vw; /* Breite etwas kleiner als das Browserfenster (vw = viewport unit width) */
+	font-family: oswald; /* Schriftart auf die oben importierte Schriftart setzen */
+	color: #eeeeee; /* Schriftfarbe: Hellgrau */
+
+	@media (min-aspect-ratio: 100/100) /* Bei Fenstern mit einem Seitenverhältnis von mindestens 1:1 (z.B. Computer) */ {
+		/* Hier wird das Grid definiert */
+		grid-template-rows: 150px /* 2fr */ 15fr 1fr;
+		grid-template-columns: 3fr 10fr 2fr;
+		grid-template-areas:
+			"header header header"
+			"nav main ad"
+			"footer footer footer"
+		;
+		font-size: 25px; /* Halbe Größe der Schriftart für Handys */
+		gap: 10px
+	}
+
+	@media (max-aspect-ratio: 99/100) /* Bei Fenstern mit einem Seitenverhältnis von maximal 1:1 (z.B. Handys im Hochformat */ {
+		/* Grid-Definition */
+		grid-template-rows: 150px /* 2fr */ 2fr 10fr 3fr 2fr;
+		grid-template-columns: 1fr;
+		grid-template-areas:
+		"header"
+		"nav"
+		"main"
+		"ad"
+		"footer"
+		;
+		font-size: 50px;/* Doppelte Größe der Schriftart für Computer */
+		gap: 10px;
+	}
+}
+
+#header {
+	grid-area: header;
+	background-color: rgba(50, 50, 50, 0.5); /* Hintergrundfarbe in RGBA (RED GREEN BLUE ALPHA (ALPHA = DURCHSICHTIGKEIT)) definieren: dunkelgrau mit 50% Transparenz */
+	border-radius: 15px; /* 15 Pixel Eckenabrundung */
+	/* Grid-Definition innerhalb des Headers um Logo und Account nebeneinander darzustellen */
+	display: grid;
+
+	@media (min-aspect-ratio: 100/100) /* Wie oben für horizontale Bildschirme */ {
+		grid-template-rows: 1fr;
+		grid-template-columns: 3fr 1fr;
+		grid-template-areas: "logo account";
+	}
+
+	@media (max-aspect-ratio: 99/100) /* Vertikale Bildschirme */ {
+		grid-template-rows: 1fr;
+		grid-template-columns: 1fr 1fr;
+		grid-template-areas: "logo account";
+	}
+
+	min-height: 0; /* [bugfix] Überschreiben der minimalen Standardgröße damit der Header nicht diie ganze Seite einnimmt (Hab 1h gebraucht um das herauszufinden ) */
+}
+
+#logo {
+	grid-area: logo; /* Grid-Display-Bereich definieren */
+	min-height: 0; /* [bugfix] Überschreibe der minimalen Standardgröße damit das Logo nicht die ganze Seite einnimmt */
+}
+
+#logo a {
+	/* Der Link soll den ganzen Bereich füllen */
+	width: 100%; 
+	height: 100%;
+	/* Flex-Container (horizontale Anordnung von Elementen) definieren */
+	display: flex;
+	justify-content: center; /* Den Link (a) in die Mitte des logo Containers packen */
+	align-items: center; /* Dann nochmal zentrieren, keine Ahnung warum es nicht mit einem mal reicht, anders klappt es nicht */
+	/* object-fit: contain; */
+	border: none;
+}
+
+#logo img {
+	/* Bildgröße definieren */
+	width: auto;
+	height: 45%;
+	min-width: 0; /* Überschreiben der minimalen Standardgröße damit das Logo nicht den ganzen Header einnimmt */
+	max-width: 100%; /* Festlegen der maximalen Größe von 100% (Im Parent) damit das Logo auf Firefox nicht das Inline-Frame überdeckt */
+	/* object-fit: contain; */
+	min-height: 0; /* Minimale Standardgröße überschreiben, damit das Bild nicht zu groß ist */
+}
+
+#account {
+	grid-area: account; /* Grid-Area definieren */
+	min-height: 0; /* Überschreiben der Standardgröße, damit das Iframe nicht zu groß ist */
+	min-width: 0;
+	/* width: 100%; Den ganzen Grid-Bereich verwenden */
+	/* height: 145px; Größe festlegen, bei 150px ist es trotz der Parent-Größe zu groß */
+	/* text-align: right; */
+}
+
+#account iframe {
+	width: 100%; /* Den ganzen Grid-Bereich verwenden */
+	height: 150px; /* Größe festlegen */
+	/* text-align: right; */
+}
+
+#nav {
+	grid-area: nav; /* Grid-Area definieren */
+	background-color: rgba(50, 50, 50, 0.5); /* Hintergrundfarbe in RGBA (RED GREEN BLUE ALPHA (ALPHA = DURCHSICHTIGKEIT)) definieren: dunkelgrau mit 50% Transparenz */
+	border-radius: 15px; /* Abgerundete Ecken */
+	text-align: center; /* Text zentrieren */
+	overflow-x: auto; /* Auf Handy scrollbar machen */
+	overflow-y: clip;
+}
+
+#nav a {
+	font-size: 25px; /* Schriftgröße auf 25px */
+	/* Vertikal auf Handy und horizontal auf dem Computer */
+	@media (min-aspect-ratio: 100/100) { display: block; } 
+	@media (max-aspect-ratio: 99/100) { display: inline-block; }
+	border: 2px solid rgba(255, 200, 200, 0.5); /* Border von Link */
+	border-radius: 5px;
+	background-color: rgba(100, 50, 50, 0.3); /* Hintergrundfarbe definieren */
+	/* Padding und Margin definieren */
+	padding: 5px 5px;
+	margin: 5px 1px;
+	min-height: 0; /* Minimale Größe überschreiben (wie oben) */
+}
+
+#nav a:hover {
+	background-color: rgba(100, 50, 50, 0.1);
+	color: rgba(250, 200, 200, 1);
+}
+
+.onlyDesktop {
+	/* Alle Items mit dieser Klasse sind nur aktiv, wenn es im Querformat ist */
+	@media (min-aspect-ratio: 100/100) {
+		display: block;
+	}
+	@media (max-aspect-ratio: 99/100) {
+		display: none;
+	}
+}
+
+#main {
+	grid-area: main;
+	background-color: rgba(50, 50, 50, 0.5); /* Hintergrundfarbe in RGBA (RED GREEN BLUE ALPHA (ALPHA = DURCHSICHTIGKEIT)) definieren: dunkelgrau mit 50% Transparenz */
+	border-radius: 15px; /* Abgerundete Ecken */
+	overflow-y: auto; /* Text-Überlaufen erlauben. Es erscheint eine Scrolleiste */
+	padding: 20px /* Abstand zum Rand, sodass der Text nicht die abgerundeten Ecken trifft */
+}
+
+#ad {
+	grid-area: ad; /* Grid-Area definieren */
+	background-color: rgba(50, 50, 50, 0.5); /* Hintergrundfarbe in RGBA (RED GREEN BLUE ALPHA (ALPHA = DURCHSICHTIGKEIT)) definieren: dunkelgrau mit 50% Transparenz */
+	border-radius: 15px; /* Abgerundete Ecken */
+}
+
+#footer {
+	grid-area: footer; /* Grid-Area definieren */
+	background-color: rgba(50, 50, 50, 0.5); /* Hintergrundfarbe in RGBA (RED GREEN BLUE ALPHA (ALPHA = DURCHSICHTIGKEIT)) definieren: dunkelgrau mit 50% Transparenz */
+	border-radius: 15px; /* Abgerundete Ecken */
+}
+
+iframe {
+	border-radius: 15px; /* Abgerundete Ecken, sodass es nicht zu eckig aussieht in den Bereichen mit abgerundeten Ecken */
+}
+
+
+
+a:link { color: rgba(255, 150, 150, 1); }
+a:visited { color: rgba(255, 135, 135, 1); }
+a:hover { color: rgba(255, 150, 150, 0.5); }
+a:focus-visible { color: rgba(255, 150, 150, 0.5); }
+a:active { color: rgba(255, 200, 200, 0.5); }
