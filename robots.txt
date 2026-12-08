@@ -12,3 +12,4 @@ Disallow: /styles.css
 Disallow: /ad.html
 Disallow: /account.html
 Disallow: /ads
+Disallow: /dependencies
