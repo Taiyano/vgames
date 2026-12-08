@@ -127,15 +127,22 @@ body {
 }
 
 #nav a {
-	font-size: 25px;
-	@media (min-aspect-ratio: 100/100) { display: block; }
+	font-size: 25px; /* Schriftgröße auf 25px */
+	/* Vertikal auf Handy und horizontal auf dem Computer */
+	@media (min-aspect-ratio: 100/100) { display: block; } 
 	@media (max-aspect-ratio: 99/100) { display: inline-block; }
-	border: 2px solid rgba(255, 200, 200, 0.5);
+	border: 2px solid rgba(255, 200, 200, 0.5); /* Border von Link */
 	border-radius: 5px;
-	background-color: rgba(100, 50, 50, 0.3);
+	background-color: rgba(100, 50, 50, 0.3); /* Hintergrundfarbe definieren */
+	/* Padding und Margin definieren */
 	padding: 5px 5px;
 	margin: 5px 1px;
-	min-height: 0;
+	min-height: 0; /* Minimale Größe überschreiben (wie oben) */
+}
+
+#nav a:hover {
+	background-color: rgba(100, 50, 50, 0.1);
+	color: rgba(250, 200, 200, 1);
 }
 
 .onlyDesktop {
