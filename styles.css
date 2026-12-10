@@ -123,10 +123,12 @@ body {
 	border-radius: 15px; /* Abgerundete Ecken */
 	text-align: center; /* Text zentrieren */
 	overflow-x: auto; /* Auf Handy scrollbar machen */
-	overflow-y: clip;
+	overflow-y: auto;
 	@media (max-aspect-ratio: 99/100) {
-		max-height: 100px;
-		overflow-y: auto;
+		max-height: 95px; /* Maximale Größe definieren, damit es nicht zu groß ist */
+		overflow-y: none; /* Overflow ausschalten: Horizontale Scrollbar ausblenden */
+		white-space: nowrap; /* Zeilenumbrüche disallowen */
+		min-width: 0; /* Überschreiben der Standardgröße, damit das Element auf Handys nicht zu groß ist. */
 	}
 }
 
@@ -142,6 +144,7 @@ body {
 	padding: 5px 5px;
 	margin: 5px 1px;
 	min-height: 0; /* Minimale Größe überschreiben (wie oben) */
+	overflow-x: auto;
 	@media (max-aspect-ratio: 99/100) { max-height: 100px; }
 }
 
@@ -153,10 +156,20 @@ body {
 .onlyDesktop {
 	/* Alle Items mit dieser Klasse sind nur aktiv, wenn es im Querformat ist */
 	@media (min-aspect-ratio: 100/100) {
-		display: block;
+		display: inline-block;
 	}
 	@media (max-aspect-ratio: 99/100) {
 		display: none;
+	}
+}
+
+.onlyMobile {
+	/* Alle Items mit dieser Klasse sind nur aktiv, wenn es im Querformat ist */
+	@media (min-aspect-ratio: 100/100) {
+		display: none;
+	}
+	@media (max-aspect-ratio: 99/100) {
+		display: block;
 	}
 }
 
