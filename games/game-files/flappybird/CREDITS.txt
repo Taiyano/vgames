@@ -1,0 +1,2 @@
+Game: Flappybird by Haiyan Sturm (GNU GPL 2.0-0)
+Assets: Flappybird

@@ -1,0 +1,1 @@
+Game: Ship Game by Haiyan Sturm (GNU GPL 2.0-0)
