@@ -200,6 +200,22 @@ iframe {
 	border-radius: 15px; /* Abgerundete Ecken, sodass es nicht zu eckig aussieht in den Bereichen mit abgerundeten Ecken */
 }
 
+table, th, td {
+	border: 3px solid #ffffff;
+	text-align: center;
+	color: #ffffff;
+	border-radius: 5px;
+}
+
+table {
+	border: 0px;
+}
+
+table img {
+	width: auto;
+	height: 100px;
+}
+
 
 
 a:link { color: rgba(255, 150, 150, 1); }
