@@ -216,7 +216,27 @@ table img {
 	height: 100px;
 }
 
+/* Scrollbar-Anpassung */
 
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(200, 175, 175, 0.5);
+  box-shadow: inset 0 0 5px rgba(150, 70, 70, 1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgba(150, 70, 70, 1);
+	border-radius: 4px;
+	box-shadow: inset 0 0 5px rgba(255, 70, 70, 1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 20, 20, 0.75);
+}
 
 a:link { color: rgba(255, 150, 150, 1); }
 a:visited { color: rgba(255, 135, 135, 1); }
